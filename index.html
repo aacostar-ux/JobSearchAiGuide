@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Assessment & Job Hunt System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1c2e;
+    --navy-mid: #1a2d44;
+    --navy-light: #243651;
+    --blue: #2563eb;
+    --blue-soft: #dbeafe;
+    --blue-muted: #93c5fd;
+    --gold: #c9a84c;
+    --gold-light: #fdf6e3;
+    --gold-pale: #fef9ec;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --red-pale: #fee2e2;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --text-light: #94a3b8;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    color: white;
+    padding: 3.5rem 1.5rem 3rem;
+    text-align: center;
+  }
+
+  .header-eyebrow {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(201,168,76,.35);
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .site-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .site-header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-desc {
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .header-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #64748b;
+    letter-spacing: .05em;
+  }
+
+  .meta-item span {
+    color: var(--blue-muted);
+    display: block;
+    font-size: 15px;
+    font-family: 'DM Serif Display', serif;
+    letter-spacing: 0;
+    margin-bottom: 2px;
+  }
+
+  /* ── STAGE RAIL ── */
+  .stage-rail {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(255,255,255,.06);
+    padding: .75rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: .35rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .rail-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.2);
+    color: rgba(255,255,255,.5);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+  }
+
+  .rail-dot:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,.1);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  /* ── RISKS SECTION ── */
+  .risks-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin-bottom: 2.5rem;
+    border-left: 4px solid var(--red);
+  }
+
+  .risks-heading {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.25rem;
+  }
+
+  .risks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+  }
+
+  @media (max-width: 540px) {
+    .risks-grid { grid-template-columns: 1fr; }
+  }
+
+  .risk-card {
+    background: var(--red-soft);
+    border: 1px solid var(--red-pale);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+  }
+
+  .risk-card h4 {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: .4rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .risk-card p {
+    font-size: 13px;
+    color: #7f1d1d;
+    line-height: 1.6;
+  }
+
+  .risk-card ul {
+    margin-top: .5rem;
+    padding-left: 1.1rem;
+    font-size: 13px;
+    color: #7f1d1d;
+    line-height: 1.7;
+  }
+
+  .risk-card.full { grid-column: 1 / -1; }
+
+  .risks-rule {
+    margin-top: 1.25rem;
+    padding: .75rem 1rem;
+    background: var(--navy);
+    border-radius: var(--radius);
+    font-size: 13px;
+    color: var(--gold);
+    font-style: italic;
+    text-align: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    letter-spacing: .01em;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── STAGE CARD ── */
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+
+  .stage-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  }
+
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: background .15s;
+  }
+
+  .stage-header:hover { background: #f8fafc; }
+
+  .stage-header.open {
+    border-bottom-color: var(--border);
+    background: #f8fafc;
+  }
+
+  .stage-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: white;
+  }
+
+  .stage-num.s0 { background: #0f1c2e; }
+  .stage-num.s1 { background: #1e3a5f; }
+  .stage-num.s2 { background: #7c3aed; }
+  .stage-num.s3 { background: #0369a1; }
+  .stage-num.s4 { background: #065f46; }
+  .stage-num.s5 { background: #c2410c; }
+  .stage-num.s6 { background: #1d4ed8; }
+  .stage-num.s7 { background: #b45309; }
+  .stage-num.s8 { background: #be185d; }
+  .stage-num.s9 { background: #374151; }
+
+  .stage-title-wrap { flex: 1; min-width: 0; }
+
+  .stage-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .stage-question {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 1px;
+    font-style: italic;
+  }
+
+  .stage-chevron {
+    color: var(--text-light);
+    font-size: 12px;
+    transition: transform .2s;
+    flex-shrink: 0;
+  }
+
+  .stage-chevron.open { transform: rotate(90deg); }
+
+  .stage-body {
+    display: none;
+    padding: 1.4rem;
+  }
+
+  .stage-body.open { display: block; }
+
+  .stage-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 1.1rem;
+  }
+
+  /* ── INSTRUCTIONS ── */
+  .instructions {
+    margin-bottom: 1.1rem;
+  }
+
+  .instructions h5 {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-light);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: .5rem;
+  }
+
+  .instructions ul {
+    padding-left: 1.2rem;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* ── JSON TOGGLE ── */
+  .json-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--blue);
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    margin-bottom: .75rem;
+    transition: background .15s;
+    user-select: none;
+  }
+
+  .json-toggle:hover { background: #bfdbfe; }
+
+  .json-block {
+    display: none;
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #94a3b8;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .json-block.open { display: block; }
+
+  .json-block .k { color: #93c5fd; }
+  .json-block .v { color: #86efac; }
+  .json-block .s { color: #fbbf24; }
+  .json-block .c { color: #64748b; }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: var(--radius);
+    padding: .9rem 1.1rem;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: .75rem;
+  }
+
+  .callout-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: .35rem;
+  }
+
+  .callout.success {
+    background: var(--green-soft);
+    border: 1px solid #bbf7d0;
+    color: #14532d;
+  }
+
+  .callout.success .callout-label { color: var(--green); }
+
+  .callout.trigger {
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: #78350f;
+  }
+
+  .callout.trigger .callout-label { color: var(--amber); }
+
+  /* ── PART DIVIDER ── */
+  .part-divider {
+    margin: 2.5rem 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .part-divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .part-divider-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 13px;
+    color: var(--text-light);
+    letter-spacing: .05em;
+    white-space: nowrap;
+  }
+
+  /* ── ONE PROMPT SECTION ── */
+  .oneprompt-toggle {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    user-select: none;
+    transition: background .15s;
+    margin-bottom: 1rem;
+  }
+
+  .oneprompt-toggle:hover { background: #f8fafc; }
+
+  .oneprompt-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1e3a5f, #0369a1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .oneprompt-body {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .oneprompt-body.open { display: block; }
+
+  .prompt-block {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    line-height: 1.85;
+    color: #94a3b8;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .prompt-block .ph { color: #93c5fd; }
+  .prompt-block .cmd { color: #fbbf24; font-weight: 500; }
+  .prompt-block .comment { color: #475569; }
+
+  /* ── LIVE EXAMPLE ── */
+  .example-toggle {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background .15s;
+    margin-bottom: 1rem;
+  }
+
+  .example-toggle:hover { background: #f8fafc; }
+
+  .example-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .example-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .example-result-badge {
+    font-size: 11px;
+    font-weight: 500;
+    background: #dcfce7;
+    color: var(--green);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .example-body {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .example-body.open { display: block; }
+
+  .example-outcome {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.5rem;
+    color: white;
+  }
+
+  .example-outcome h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--gold);
+    margin-bottom: .5rem;
+  }
+
+  .example-outcome p {
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.7;
+  }
+
+  .example-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .example-section h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: .75rem;
+    color: var(--text);
+  }
+
+  .example-section p, .example-section li {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .example-section ul { padding-left: 1.2rem; }
+
+  .example-block {
+    background: #f8fafc;
+    border-left: 3px solid var(--border-strong);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: .9rem 1.1rem;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin: .75rem 0;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .5rem 0;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .tag.green { background: #dcfce7; color: var(--green); border-color: #bbf7d0; }
+  .tag.red { background: var(--red-pale); color: var(--red); border-color: #fecaca; }
+  .tag.blue { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+
+  .postmortem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    margin-top: .75rem;
+  }
+
+  @media (max-width: 540px) {
+    .postmortem-grid { grid-template-columns: 1fr; }
+  }
+
+  .pm-card {
+    border-radius: var(--radius);
+    padding: .9rem 1rem;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .pm-card.good { background: var(--green-soft); border: 1px solid #bbf7d0; color: #14532d; }
+  .pm-card.bad { background: var(--red-soft); border: 1px solid var(--red-pale); color: #7f1d1d; }
+
+  .pm-card h5 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: .4rem;
+  }
+
+  .pm-card.good h5 { color: var(--green); }
+  .pm-card.bad h5 { color: var(--red); }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    font-size: 12px;
+    color: var(--text-light);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .04em;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── UTILS ── */
+  .copy-btn {
+    float: right;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-light);
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 3px 8px;
+    cursor: pointer;
+    margin-top: -2px;
+    transition: all .15s;
+  }
+
+  .copy-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+  .stage-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: var(--text-light);
+    border: 1px solid var(--border);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .stage-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-eyebrow">9-Stage Career System</div>
+  <h1>Career Assessment<br><em>&amp; Job Hunt</em></h1>
+  <p class="header-desc">A complete system from calibration to offer. Run each stage in order. Each stage builds on the last — do not skip ahead.</p>
+  <div class="header-meta">
+    <div class="meta-item"><span>9</span>Stages</div>
+    <div class="meta-item"><span>Any AI</span>Free or paid</div>
+    <div class="meta-item"><span>8 weeks</span>Documented result</div>
+  </div>
+</header>
+
+<nav class="stage-rail" aria-label="Jump to stage">
+  <a class="rail-dot" href="#stage-0" title="Calibration">0</a>
+  <a class="rail-dot" href="#stage-1" title="Orient">1</a>
+  <a class="rail-dot" href="#stage-2" title="Stress">2</a>
+  <a class="rail-dot" href="#stage-3" title="Shape">3</a>
+  <a class="rail-dot" href="#stage-4" title="Proof">4</a>
+  <a class="rail-dot" href="#stage-5" title="Assets">5</a>
+  <a class="rail-dot" href="#stage-6" title="Execution">6</a>
+  <a class="rail-dot" href="#stage-7" title="Feedback">7</a>
+  <a class="rail-dot" href="#stage-8" title="Close">8</a>
+  <a class="rail-dot" href="#stage-9" title="Memory">9</a>
+</nav>
+
+<main class="main">
+
+  <!-- RISKS -->
+  <div class="risks-section">
+    <div class="risks-heading">Before you start — four system risks</div>
+    <div class="risks-grid">
+      <div class="risk-card full">
+        <h4>Risk 1 — Stage 0 bias</h4>
+        <p>Bad inputs corrupt everything downstream. Stage 0 Bias happens when you misrepresent your experience, overestimate your constraints, or state a salary floor you haven't confirmed. Every stage that follows is built on what you give here.</p>
+        <p style="margin-top:.5rem">This is exactly what happened in the documented live example: the salary floor was <em>estimated</em>, not confirmed — and it was the single input every subsequent stage depended on.</p>
+        <ul style="margin-top:.5rem">
+          <li>Use real evidence — metrics, outcomes, job postings</li>
+          <li>Ask the AI to challenge your inputs explicitly</li>
+          <li>Cross-check with external signals (job descriptions, salary data)</li>
+        </ul>
+      </div>
+      <div class="risk-card">
+        <h4>Risk 2 — Over-analysis</h4>
+        <p>Stages 0–4 are diagnostic — not the job search. Each stage has a completion condition. Meet it and move.</p>
+      </div>
+      <div class="risk-card">
+        <h4>Risk 3 — Model variance</h4>
+        <p>Free tiers and tools without web search produce weaker outputs on Stage 4. Use a paid tier with web access for market validation.</p>
+      </div>
+      <div class="risk-card full">
+        <h4>Risk 4 — Execution gap</h4>
+        <p>20–30 applications per week. That number is not aspirational — it is the mechanism. Users who complete Stages 0–5 and apply fewer than 10 roles per week are not running this system. They are planning.</p>
+      </div>
+    </div>
+    <div class="risks-rule">"This system only works if inputs are honest and execution is consistent."</div>
+  </div>
+
+  <div class="section-label">Part one — the 9-stage system</div>
+
+  <!-- STAGE 0 -->
+  <div class="stage-card" id="stage-0">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s0">0</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Calibration</div>
+        <div class="stage-question">What do I actually know about my situation?</div>
+      </div>
+      <div class="stage-badge">Run first in every thread</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">Before any strategy, you need an honest inventory of what you know, what you only think you know, and what you cannot evaluate. This stage captures all hard constraints — salary, location, language, timeline — that every later stage depends on. Do not skip or rush it.</p>
+      <div class="instructions">
+        <h5>Do these before running the prompt</h5>
+        <ul>
+          <li>List every role you've held and every measurable result you can recall</li>
+          <li>Separate what you're confident about from what you're guessing</li>
+          <li>Name your hard constraints explicitly: salary floor, location, language, work authorization, weeks of runway</li>
+          <li>Write down what you think you want, even if uncertain</li>
+        </ul>
+      </div>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"audit current career situation"</span>,
+  <span class="k">"stage"</span>: <span class="s">"0_calibration"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"knowledge_audit"</span>: {
+      <span class="k">"solid"</span>: <span class="s">"skills and experiences you are fully confident about"</span>,
+      <span class="k">"partial"</span>: <span class="s">"areas where you have experience but unsure of level or market fit"</span>,
+      <span class="k">"blind"</span>: <span class="s">"things you cannot evaluate — ATS behavior, recruiter perception, market demand"</span>
+    },
+    <span class="k">"experience_inventory"</span>: <span class="s">"list every role, key responsibilities, and any measurable results"</span>,
+    <span class="k">"strength_patterns"</span>: <span class="s">"identify recurring strengths across all roles"</span>,
+    <span class="k">"constraints"</span>: {
+      <span class="k">"hard"</span>: {
+        <span class="k">"salary_floor"</span>: <span class="s">"minimum acceptable total compensation"</span>,
+        <span class="k">"location"</span>: <span class="s">"city, country, commute limit, or remote requirement"</span>,
+        <span class="k">"language"</span>: <span class="s">"working language(s) required and proficiency level"</span>,
+        <span class="k">"authorization"</span>: <span class="s">"work permit or visa status and any restrictions"</span>,
+        <span class="k">"timeline"</span>: <span class="s">"financial runway in weeks"</span>
+      },
+      <span class="k">"soft"</span>: {
+        <span class="k">"industry"</span>: <span class="s">"preferred sectors and any sectors to avoid"</span>,
+        <span class="k">"company_size"</span>: <span class="s">"startup / SME / mid-market / enterprise preference"</span>,
+        <span class="k">"culture"</span>: <span class="s">"any strong preferences on work style or management"</span>,
+        <span class="k">"role_type"</span>: <span class="s">"IC vs manager, remote vs hybrid vs on-site"</span>
+      }
+    },
+    <span class="k">"goal_clarity"</span>: <span class="s">"describe what you think you want, even if uncertain"</span>
+  },
+  <span class="k">"output"</span>: <span class="s">"a plain-language summary of baseline, constraints, and goal to carry into stage 1"</span>,
+  <span class="k">"topic"</span>: <span class="s">"establish baseline before making any career decisions"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        Confirmed salary floor (stated, not estimated) + hard constraints named. Complete experience inventory with at least 3 proof points you're fully confident in. Every hard constraint has a specific value — no ranges or approximations.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 1 -->
+  <div class="stage-card" id="stage-1">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s1">1</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Orient</div>
+        <div class="stage-question">What problem am I actually solving?</div>
+      </div>
+      <div class="stage-badge">All stage 0 constraints carry here</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">This stage forces a clear problem statement before any strategy is built. Are you changing careers, optimizing within a field, returning from a gap, or just confused? The answer changes everything downstream.</p>
+      <div class="instructions">
+        <h5>Do these before running the prompt</h5>
+        <ul>
+          <li>Classify what kind of search this is before choosing a direction</li>
+          <li>Write your market constraints from stage 0 into this prompt explicitly</li>
+          <li>List 2–3 possible directions you're considering — do not commit yet</li>
+          <li>Name what is blocking a clear decision if anything is</li>
+        </ul>
+      </div>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"define career direction"</span>,
+  <span class="k">"stage"</span>: <span class="s">"1_orient"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"problem_classification"</span>: {
+      <span class="k">"type"</span>: <span class="s">"first job / career change / optimization / return from gap / unclear"</span>,
+      <span class="k">"stage"</span>: <span class="s">"early / mid / execution"</span>,
+      <span class="k">"stakes"</span>: <span class="s">"low / medium / high"</span>
+    },
+    <span class="k">"desired_outcomes"</span>: <span class="s">"list 2-3 possible career directions or job types"</span>,
+    <span class="k">"market_constraints"</span>: {
+      <span class="k">"location"</span>: <span class="s">"city, country, remote eligibility"</span>,
+      <span class="k">"language"</span>: <span class="s">"working language(s) and proficiency"</span>,
+      <span class="k">"salary_target"</span>: <span class="s">"target range and hard floor from stage 0"</span>,
+      <span class="k">"industry_fit"</span>: <span class="s">"preferred sectors and company profiles"</span>,
+      <span class="k">"company_size"</span>: <span class="s">"target range"</span>,
+      <span class="k">"authorization"</span>: <span class="s">"any constraints that limit which employers can hire you"</span>
+    },
+    <span class="k">"constraint_conflicts"</span>: <span class="s">"flag any constraint that eliminates a desired direction entirely"</span>,
+    <span class="k">"decision_gap"</span>: <span class="s">"what is unclear or blocking a decision right now"</span>,
+    <span class="k">"missing_inputs"</span>: <span class="s">"what information is needed before moving to stage 2"</span>
+  },
+  <span class="k">"output"</span>: <span class="s">"a clear problem statement and direction hypothesis to stress-test in stage 2"</span>,
+  <span class="k">"topic"</span>: <span class="s">"clarify direction and eliminate ambiguity before building strategy"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        A single named problem statement (first job / career change / optimization / return from gap). 2–3 directions listed with all stage 0 constraints carried in explicitly.
+      </div>
+      <div class="callout trigger">
+        <div class="callout-label">→ When to move forward</div>
+        Move once the problem type is committed and constraints are confirmed. If a direction conflicts with a hard constraint, cut it now or document it explicitly — do not carry ambiguity into Stage 2. Still adding directions or revisiting the problem type? Choose and proceed.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2 -->
+  <div class="stage-card" id="stage-2">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s2">2</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Stress</div>
+        <div class="stage-question">Why might this fail?</div>
+      </div>
+      <div class="stage-badge">Do not skip — most commonly bypassed</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">Most job searches fail because people build strategy on assumptions they've never tested. This stage stress-tests the direction before any time is spent on resumes or applications. You're looking for failure modes — things that will cause rejection at scale — not reasons to give up.</p>
+      <div class="instructions">
+        <h5>Do these before running the prompt</h5>
+        <ul>
+          <li>Name 3 specific ways this search could fail. Be honest.</li>
+          <li>Identify 2 beliefs you hold about yourself or the market that might be wrong</li>
+          <li>State the strongest argument against your current direction</li>
+          <li>Name any constraint from stage 0 that narrows your options more than expected</li>
+        </ul>
+      </div>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"stress test career direction and assumptions"</span>,
+  <span class="k">"stage"</span>: <span class="s">"2_stress"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"failure_modes"</span>: [
+      <span class="s">"3 specific ways this direction or job search is likely to fail"</span>,
+      <span class="s">"example: targeting titles that require credentials you do not have"</span>,
+      <span class="s">"example: salary floor is above market rate for target role level"</span>
+    ],
+    <span class="k">"unproven_assumptions"</span>: [
+      <span class="s">"2 beliefs about your skills or the market that may be wrong"</span>
+    ],
+    <span class="k">"constraint_conflicts"</span>: <span class="s">"which hard constraints narrow options more than expected"</span>,
+    <span class="k">"counter_argument"</span>: <span class="s">"the strongest single argument against your current direction"</span>,
+    <span class="k">"funnel_break"</span>: <span class="s">"where does the search most likely break — applications, callbacks, interviews, or offers"</span>,
+    <span class="k">"blind_spots"</span>: <span class="s">"what are you avoiding looking at or admitting"</span>
+  },
+  <span class="k">"output"</span>: <span class="s">"a ranked list of risks and a go / adjust / pivot recommendation per path"</span>,
+  <span class="k">"topic"</span>: <span class="s">"identify weaknesses before spending time on strategy or assets"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        A ranked list of failure modes with a go / adjust / pivot verdict per direction. At least 3 specific risks — not categories, specific risks — and a clear recommendation per direction.
+      </div>
+      <div class="callout trigger">
+        <div class="callout-label">→ When to move forward</div>
+        Move once each direction has a verdict: go, adjust, or pivot. If a direction gets "pivot," cut it before Stage 3. Still generating new failure modes without resolving existing ones? Move — the point is to find holes, not find every possible hole.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3 -->
+  <div class="stage-card" id="stage-3">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s3">3</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Shape</div>
+        <div class="stage-question">What are my viable paths?</div>
+      </div>
+      <div class="stage-badge">2 paths only — no more</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">Define two concrete paths — not vague directions, but specific job titles, target company profiles, and realistic salary ranges. The primary path gets 70% of your effort. The secondary path is your volume layer and often gets callbacks faster.</p>
+      <div class="instructions">
+        <h5>Do these before running the prompt</h5>
+        <ul>
+          <li>Define Primary and Secondary paths only. Resist adding a third.</li>
+          <li>For each path: list 3–4 exact job titles to search, the company profile, why your experience maps, and the salary range from real data</li>
+          <li>Set an effort split: primary X% / secondary Y%</li>
+          <li>Choose a strategy: volume, targeted, or hybrid</li>
+        </ul>
+      </div>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"generate viable career path options"</span>,
+  <span class="k">"stage"</span>: <span class="s">"3_shape"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"path_options"</span>: [
+      {
+        <span class="k">"name"</span>: <span class="s">"primary path"</span>,
+        <span class="k">"job_titles"</span>: <span class="s">"3-4 specific titles to search — use exact language from real postings"</span>,
+        <span class="k">"target_profile"</span>: <span class="s">"company size, sector, and growth stage that fits best"</span>,
+        <span class="k">"fit_reason"</span>: <span class="s">"why your experience directly maps to this path"</span>,
+        <span class="k">"salary_range"</span>: <span class="s">"realistic market range in your location for this path and level"</span>,
+        <span class="k">"risk"</span>: <span class="s">"what is most likely to block you from landing it"</span>
+      },
+      {
+        <span class="k">"name"</span>: <span class="s">"secondary path"</span>,
+        <span class="k">"job_titles"</span>: <span class="s">"3-4 specific titles to search"</span>,
+        <span class="k">"target_profile"</span>: <span class="s">"company size, sector, and growth stage"</span>,
+        <span class="k">"fit_reason"</span>: <span class="s">"why your experience maps to this path"</span>,
+        <span class="k">"salary_range"</span>: <span class="s">"realistic market range in your location"</span>,
+        <span class="k">"risk"</span>: <span class="s">"what is most likely to block you"</span>
+      }
+    ],
+    <span class="k">"effort_split"</span>: <span class="s">"primary X% / secondary Y% based on urgency and fit strength"</span>,
+    <span class="k">"strategy_type"</span>: <span class="s">"volume / targeted / hybrid"</span>,
+    <span class="k">"tradeoffs"</span>: <span class="s">"speed vs salary vs fit — which matters most given your timeline"</span>
+  },
+  <span class="k">"output"</span>: <span class="s">"2 named paths with searchable titles, salary ranges, and a clear effort allocation"</span>,
+  <span class="k">"topic"</span>: <span class="s">"define realistic and actionable career directions with market-aligned salary expectations"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        Two named paths with 3–4 specific, searchable job titles each, realistic salary ranges, and a defined effort split. Both paths have real job titles you can search today.
+      </div>
+      <div class="callout trigger">
+        <div class="callout-label">→ When to move forward</div>
+        Move once you have 2 clear paths with real job titles and salary ranges confirmed by data. Commit to the effort split before proceeding. Two paths maximum — if you're still debating a third, cut it and proceed.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 4 -->
+  <div class="stage-card" id="stage-4">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s4">4</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Proof</div>
+        <div class="stage-question">Does this hold in reality? What should I trust?</div>
+      </div>
+      <div class="stage-badge">Pull 3–5 real postings first</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">Strategy built without market evidence fails. Validate that real postings exist for your target paths and that requirements match your experience — then filter out weak assumptions before they get baked into your resume. Below 0.6 confidence, you're guessing.</p>
+      <div class="instructions">
+        <h5>Do these before running the prompt</h5>
+        <ul>
+          <li>Go to LinkedIn, Indeed, or your country's main job board. Search for your target titles.</li>
+          <li>Find 3–5 real active postings for each path. Paste them in or describe what you found.</li>
+          <li>Compare your experience to actual requirements line by line</li>
+          <li>Check whether your salary floor is above, at, or below what real postings suggest</li>
+          <li>Score each assumption you're acting on. Cut anything below 0.6 before Stage 5.</li>
+        </ul>
+      </div>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"validate career direction against market reality and filter weak assumptions"</span>,
+  <span class="k">"stage"</span>: <span class="s">"4_proof"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"market_check"</span>: {
+      <span class="k">"job_availability"</span>: <span class="s">"how many active postings exist in your location for these exact titles"</span>,
+      <span class="k">"competition_level"</span>: <span class="s">"high / medium / low based on required qualifications in real postings"</span>,
+      <span class="k">"language_match"</span>: <span class="s">"do real postings require your working language(s)"</span>,
+      <span class="k">"entry_barriers"</span>: <span class="s">"credentials, experience, tools appearing repeatedly in postings"</span>
+    },
+    <span class="k">"fit_validation"</span>: <span class="s">"compare your experience to 3 real postings line by line"</span>,
+    <span class="k">"salary_reality_check"</span>: <span class="s">"compare your target and floor to what real postings state or imply"</span>,
+    <span class="k">"gap_analysis"</span>: <span class="s">"list missing skills or signals that appear in 2+ postings"</span>,
+    <span class="k">"evidence_threshold"</span>: {
+      <span class="k">"key_assumptions"</span>: [
+        {
+          <span class="k">"assumption"</span>: <span class="s">"a belief you are acting on about this path"</span>,
+          <span class="k">"evidence_for"</span>: <span class="s">"what supports it"</span>,
+          <span class="k">"evidence_against"</span>: <span class="s">"what undermines it"</span>,
+          <span class="k">"confidence_score"</span>: <span class="s">"0.0 to 1.0"</span>,
+          <span class="k">"decision"</span>: <span class="s">"keep if above 0.6 / cut if below"</span>
+        }
+      ],
+      <span class="k">"filter_rule"</span>: <span class="s">"remove any assumption below 0.6 — do not build assets on weak logic"</span>,
+      <span class="k">"validated_strategy"</span>: <span class="s">"restate each path using only assumptions that survived"</span>
+    }
+  },
+  <span class="k">"output"</span>: <span class="s">"go / adjust / pivot per path, with evidence, plus a cleaned strategy for stage 5"</span>,
+  <span class="k">"topic"</span>: <span class="s">"ensure strategy is grounded in real market conditions before building any assets"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        A cleaned, validated strategy using only assumptions above 0.6 confidence, confirmed by real active postings. At least 3 real postings per path reviewed line by line. All sub-0.6 assumptions cut or adjusted.
+      </div>
+      <div class="callout trigger">
+        <div class="callout-label">→ When to move forward</div>
+        Move once assumptions above 0.6 remain and at least 3 real postings validate each path. If fewer than 3 postings exist for a path, adjust the path before proceeding. Still scoring without cutting? Cut anything below 0.6 and move.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 5 -->
+  <div class="stage-card" id="stage-5">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s5">5</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Asset Creation</div>
+        <div class="stage-question">How do I present myself?</div>
+      </div>
+      <div class="stage-badge">One resume per track — never merge</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">Two resumes — one per path — each with a distinct angle, different keywords, and a different opening line. Plus a cover letter paragraph bank built for reuse: hooks, proof paragraphs, and a closing line you assemble in minutes rather than write from scratch.</p>
+      <div class="instructions">
+        <h5>Do these before running the prompt</h5>
+        <ul>
+          <li>Write one resume per path. Do not create a combined version.</li>
+          <li>Every bullet point must include a number, a before/after comparison, or a named result. No exceptions.</li>
+          <li>Use plain verbs: built, cut, grew, ran, found, managed, launched, negotiated</li>
+          <li>Match the exact job title language from real postings — ATS reads titles literally</li>
+          <li>Build the cover letter bank at the same time: 3 hooks, 4 proof paragraphs, 1 closing line</li>
+        </ul>
+      </div>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"build job application materials — one set per track"</span>,
+  <span class="k">"stage"</span>: <span class="s">"5_assets"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"resume_per_track"</span>: {
+      <span class="k">"primary"</span>: {
+        <span class="k">"tagline"</span>: <span class="s">"one-line identity matching primary path titles"</span>,
+        <span class="k">"summary"</span>: <span class="s">"3 sentences: what you do, what you deliver, one proof point"</span>,
+        <span class="k">"bullets"</span>: <span class="s">"6-8 strongest bullets, each with a number or before/after"</span>,
+        <span class="k">"skills"</span>: <span class="s">"relevant and searchable — match language from real postings"</span>
+      },
+      <span class="k">"secondary"</span>: {
+        <span class="k">"tagline"</span>: <span class="s">"one-line identity matching secondary path titles"</span>,
+        <span class="k">"summary"</span>: <span class="s">"3 sentences adapted for secondary track"</span>,
+        <span class="k">"bullets"</span>: <span class="s">"same experience, reframed for secondary path keywords"</span>,
+        <span class="k">"skills"</span>: <span class="s">"adjusted keyword list for secondary track"</span>
+      }
+    },
+    <span class="k">"resume_rules"</span>: [
+      <span class="s">"plain verbs only: built, cut, grew, ran, found, managed, launched, negotiated"</span>,
+      <span class="s">"every bullet must include a number, a before/after, or a named deliverable"</span>,
+      <span class="s">"match exact title language from real postings"</span>,
+      <span class="s">"write in the working language stated in stage 1 constraints"</span>,
+      <span class="s">"no 'I am excited / passionate / driven' — ever"</span>
+    ],
+    <span class="k">"cover_letter_bank"</span>: {
+      <span class="k">"hooks"</span>: <span class="s">"3 pre-written opening lines — direct, result-first, no adjectives"</span>,
+      <span class="k">"proof_paragraphs"</span>: <span class="s">"one paragraph per major proof point, written to be reused"</span>,
+      <span class="k">"closing"</span>: <span class="s">"one reusable closing line — confident, not pleading"</span>
+    },
+    <span class="k">"ats_keyword_sets"</span>: {
+      <span class="k">"primary_track"</span>: <span class="s">"12-15 keywords pulled from real postings"</span>,
+      <span class="k">"secondary_track"</span>: <span class="s">"12-15 keywords pulled from real postings"</span>
+    }
+  },
+  <span class="k">"output"</span>: <span class="s">"two ready-to-use resumes, a cover letter paragraph bank, and two keyword lists"</span>,
+  <span class="k">"topic"</span>: <span class="s">"create reusable, plain-language assets that convert at ATS and recruiter level"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        Two submittable resumes — every bullet quantified — and a cover letter bank that allows assembly in under 5 minutes. Both resumes can be submitted today without further revision.
+      </div>
+      <div class="callout trigger">
+        <div class="callout-label">→ When to move forward</div>
+        Every bullet has a number or before/after. Keywords match real posting language. Cover letter bank covers at least 5 different applications. Submittable is the target — not perfect. Set a 2-hour limit and move.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 6 -->
+  <div class="stage-card" id="stage-6">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s6">6</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Execution</div>
+        <div class="stage-question">Apply systematically</div>
+      </div>
+      <div class="stage-badge">20–30 applications/week minimum</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">The system only works if applications go out. This stage turns preparation into a repeatable 8-minute workflow. The fit filter stops you wasting time on bad matches. The paragraph bank means you never write a cover letter from scratch.</p>
+      <div class="instructions">
+        <h5>Daily workflow</h5>
+        <ul>
+          <li>Run search strings for each track</li>
+          <li>Apply the 60-second fit filter — 3 of 5 signals green = apply</li>
+          <li>Select the correct resume (primary or secondary) — do not merge</li>
+          <li>Micro-edits only: match tagline to job title, insert 1–2 posting keywords</li>
+          <li>Assemble cover letter from paragraph bank only — do not write from scratch</li>
+          <li>Submit. Log every application: title, company, date, source, track, status.</li>
+        </ul>
+      </div>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"apply to jobs at volume and speed"</span>,
+  <span class="k">"stage"</span>: <span class="s">"6_execution"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"daily_workflow"</span>: [
+      <span class="s">"run search strings for each track"</span>,
+      <span class="s">"apply 60-second fit filter — 3 of 5 signals green = apply"</span>,
+      <span class="s">"select correct resume (primary or secondary track)"</span>,
+      <span class="s">"micro-edits only: match tagline to job title, insert 1-2 posting keywords"</span>,
+      <span class="s">"assemble cover letter from paragraph bank only — do not write from scratch"</span>,
+      <span class="s">"submit"</span>,
+      <span class="s">"log in tracker: job title, company, date, source, track used, status"</span>
+    ],
+    <span class="k">"fit_filter_checklist"</span>: {
+      <span class="k">"company_size"</span>: <span class="s">"matches target profile from stage 3"</span>,
+      <span class="k">"language"</span>: <span class="s">"posting language matches your working language from stage 0"</span>,
+      <span class="k">"salary_signal"</span>: <span class="s">"company scale and role level are above your salary floor"</span>,
+      <span class="k">"role_language"</span>: <span class="s">"hands-on / roll up sleeves / multiple hats = green signal"</span>,
+      <span class="k">"location"</span>: <span class="s">"hybrid / remote / on-site matches your constraint from stage 0"</span>
+    },
+    <span class="k">"weekly_targets"</span>: {
+      <span class="k">"applications"</span>: <span class="s">"20-30 minimum"</span>,
+      <span class="k">"direct_outreach"</span>: <span class="s">"5+ messages to hiring managers or recruiters"</span>,
+      <span class="k">"tracker_update"</span>: <span class="s">"every Friday — log totals, callbacks, and patterns spotted"</span>
+    },
+    <span class="k">"search_strings"</span>: <span class="s">"use exact titles from stage 3 plus industry keyword plus location"</span>
+  },
+  <span class="k">"output"</span>: <span class="s">"applications submitted, tracker updated, outreach sent"</span>,
+  <span class="k">"topic"</span>: <span class="s">"convert strategy into consistent action at scale"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        Weekly target met: 20–30 applications submitted, 5+ outreach messages sent, every application logged. If applications submitted equals zero, this stage is not complete — return to the daily workflow before anything else.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 7 -->
+  <div class="stage-card" id="stage-7">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s7">7</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Feedback</div>
+        <div class="stage-question">What is the data actually saying?</div>
+      </div>
+      <div class="stage-badge">Run every 30 apps or 2 weeks</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">The tracker is a diagnostic tool. The data tells you exactly where the funnel is breaking: no responses means targeting, low response rate means resume, responses but no interviews means cover letter or outreach, interviews but no offers means how you present in conversation.</p>
+      <div class="instructions">
+        <h5>Diagnosis guide</h5>
+        <ul>
+          <li><strong>0 responses</strong> → targeting problem — titles or industries are wrong</li>
+          <li><strong>Under 2% response rate</strong> → resume problem — proof not landing or keywords missing</li>
+          <li><strong>Responses, no interviews</strong> → screening problem — cover letter or outreach filtering you out</li>
+          <li><strong>Interviews, no offers</strong> → positioning or salary problem</li>
+        </ul>
+      </div>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"analyze job search results and adapt strategy"</span>,
+  <span class="k">"stage"</span>: <span class="s">"7_feedback"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"metrics"</span>: {
+      <span class="k">"applications_sent"</span>: <span class="s">"total count to date"</span>,
+      <span class="k">"response_rate"</span>: <span class="s">"callbacks divided by applications as percentage"</span>,
+      <span class="k">"interviews"</span>: <span class="s">"count"</span>,
+      <span class="k">"offers"</span>: <span class="s">"count"</span>
+    },
+    <span class="k">"diagnosis"</span>: {
+      <span class="k">"0_responses"</span>: <span class="s">"targeting problem — titles or industries are wrong"</span>,
+      <span class="k">"under_2pct_response"</span>: <span class="s">"resume problem — proof not landing or keywords missing"</span>,
+      <span class="k">"responses_no_interviews"</span>: <span class="s">"screening problem — cover letter or outreach filtering you out"</span>,
+      <span class="k">"interviews_no_offers"</span>: <span class="s">"positioning or salary problem"</span>
+    },
+    <span class="k">"pattern_detection"</span>: <span class="s">"which titles, sectors, or company types responded vs did not"</span>,
+    <span class="k">"constraint_check"</span>: <span class="s">"are any stage-0 hard constraints eliminating too many roles"</span>,
+    <span class="k">"adjustments"</span>: <span class="s">"one specific change to make before the next batch"</span>
+  },
+  <span class="k">"output"</span>: <span class="s">"a single specific change to implement before the next application batch"</span>,
+  <span class="k">"topic"</span>: <span class="s">"turn outcome data into a precise fix — not a general revision"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        One specific change named and committed — not a general revision plan. The diagnosis points to a single break in the funnel. If you can't name the one change, the diagnosis is incomplete.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 8 -->
+  <div class="stage-card" id="stage-8">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s8">8</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Close</div>
+        <div class="stage-question">Did I actually act?</div>
+      </div>
+      <div class="stage-badge">Zero applications = return to stage 6</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">Planning without execution is not a job search. This stage forces a concrete commitment: how many applications this week, what day and time, which track gets priority. If nothing was submitted, the answer is not to plan more — it's to go back to Stage 6 and apply first.</p>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"confirm execution and commit to next action block"</span>,
+  <span class="k">"stage"</span>: <span class="s">"8_close"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"output_check"</span>: {
+      <span class="k">"applications_submitted"</span>: <span class="s">"count this week"</span>,
+      <span class="k">"tracker_updated"</span>: <span class="s">"yes / no"</span>,
+      <span class="k">"outreach_sent"</span>: <span class="s">"count this week"</span>
+    },
+    <span class="k">"next_commitment"</span>: {
+      <span class="k">"target_applications"</span>: <span class="s">"number for next week"</span>,
+      <span class="k">"time_block"</span>: <span class="s">"specific day and time — not soon"</span>,
+      <span class="k">"priority_track"</span>: <span class="s">"which track gets larger share of effort next week and why"</span>
+    },
+    <span class="k">"failure_condition"</span>: <span class="s">"if applications_submitted is 0, return to stage 6 immediately"</span>
+  },
+  <span class="k">"output"</span>: <span class="s">"a written specific commitment with a deadline"</span>,
+  <span class="k">"topic"</span>: <span class="s">"force tangible progress — no planning without execution"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        A written commitment: specific number, specific day and time, specific track priority. "More applications next week" is not a commitment. A third party must be able to hold you to it.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 9 -->
+  <div class="stage-card" id="stage-9">
+    <div class="stage-header" onclick="toggleStage(this)">
+      <div class="stage-num s9">9</div>
+      <div class="stage-title-wrap">
+        <div class="stage-name">Memory</div>
+        <div class="stage-question">What do I carry into the next cycle?</div>
+      </div>
+      <div class="stage-badge">Save output — paste into stage 0 next thread</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+    <div class="stage-body">
+      <p class="stage-desc">Each AI conversation has no memory of previous ones. This stage produces the one-page brief that preserves everything you've learned so the next thread picks up instantly. It's also where you update constraints if anything has changed.</p>
+      <div class="instructions">
+        <h5>Do these before running the prompt</h5>
+        <ul>
+          <li>Write down what worked: which titles, resumes, search strings, or outreach got responses</li>
+          <li>Write down what didn't: titles, sectors, or channels to drop</li>
+          <li>Update any constraint that has changed since stage 0</li>
+          <li>Identify one specific change to make to your assets before the next cycle</li>
+          <li>Copy this output. Paste it into stage 0 of your next thread.</li>
+        </ul>
+      </div>
+      <div class="json-toggle" onclick="toggleJson(this)">▶ Show prompt</div>
+      <div class="json-block"><button class="copy-btn" onclick="copyJson(this)">copy</button>{
+  <span class="k">"task"</span>: <span class="s">"capture lessons and build the brief for next cycle"</span>,
+  <span class="k">"stage"</span>: <span class="s">"9_memory"</span>,
+  <span class="k">"structure"</span>: {
+    <span class="k">"wins"</span>: <span class="s">"what worked — which titles, resumes, search strings, or outreach got responses"</span>,
+    <span class="k">"failures"</span>: <span class="s">"what did not work — titles, sectors, resume angles, or channels to drop"</span>,
+    <span class="k">"updated_constraints"</span>: <span class="s">"did any hard constraint change since stage 0"</span>,
+    <span class="k">"pattern_updates"</span>: <span class="s">"new rules to apply to next batch based on data"</span>,
+    <span class="k">"asset_updates"</span>: <span class="s">"specific bullets or cover letter paragraphs to revise"</span>,
+    <span class="k">"next_cycle_strategy"</span>: <span class="s">"primary focus for next week"</span>
+  },
+  <span class="k">"output"</span>: <span class="s">"a 1-page brief to paste into stage 0 of the next thread — your persistent memory"</span>,
+  <span class="k">"topic"</span>: <span class="s">"build a compounding job search system that improves with every cycle"</span>
+}</div>
+      <div class="callout success">
+        <div class="callout-label">✓ Success criteria</div>
+        A complete 1-page memory brief ready to paste into Stage 0 of the next thread. Wins, failures, updated constraints, and one asset revision all documented. Without this output, the next cycle starts from scratch.
+      </div>
+    </div>
+  </div>
+
+  <!-- PART TWO: ONE PROMPT -->
+  <div class="part-divider">
+    <div class="part-divider-line"></div>
+    <div class="part-divider-label">Part Two — The One-Prompt Alternative</div>
+    <div class="part-divider-line"></div>
+  </div>
+
+  <div class="oneprompt-toggle" onclick="toggleOneprompt(this)">
+    <div class="oneprompt-icon">⚡</div>
+    <div style="flex:1">
+      <div style="font-size:15px;font-weight:500">Master prompt — compress stages 0–6 into one conversation</div>
+      <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">Use when: under time pressure, recent searcher, or helping someone else get started fast</div>
+    </div>
+    <div class="stage-chevron">▶</div>
+  </div>
+
+  <div class="oneprompt-body">
+    <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:1rem;line-height:1.7">Faster to start but produces less depth on each stage. Use the staged system if you're confused about direction, haven't searched in 2+ years, or had a failed search and don't know why.</p>
+    <div class="prompt-block"><span class="cmd">CAREER ASSESSMENT + JOB HUNT — MASTER PROMPT v2</span>
+
+You are a career strategist, labor market analyst, and conversion-focused resume writer.
+Plain language only. Verbs: built, cut, grew, ran, found, managed, launched, negotiated.
+No jargon. No "I am excited/passionate/driven."
+
+<span class="comment">─── PART 1 — FIRST TIME SETUP (run once) ───────────────────────────</span>
+
+<span class="ph">STEP 0 — AUDIT ME</span>
+Extract every role, key responsibility, and measurable result I mention.
+Identify my 3 strongest proof points (number, before/after, or named result).
+Flag any constraint I may have understated: salary mismatch, credential gap,
+location or language limit, timeline pressure. Ask me to confirm before
+proceeding if any constraint is unclear.
+
+<span class="ph">STEP 1 — ORIENT AND STRESS TEST</span>
+Based on what I shared, define 2 job tracks:
+  Primary (best fit, 70% of effort): 3-4 specific job titles, target company
+  profile, realistic salary range in my location, and the #1 risk.
+  Secondary (volume layer, 30%): same format.
+Then immediately stress test both: give me the 3 most likely reasons each
+track fails. Include at least one I probably do not want to hear.
+
+<span class="ph">STEP 2 — MARKET CHECK</span>
+Tell me to pull 3-5 real active postings for each track before continuing.
+Once I paste them or describe what I found, validate:
+  - Whether enough roles exist in my location
+  - Whether my salary floor is above, at, or below market
+  - Whether my language requirement matches posting language
+  - What credentials or tools appear in 2+ postings that I lack
+Apply the evidence threshold: remove any assumption below 0.6 confidence.
+
+<span class="ph">STEP 3 — BUILD ASSETS</span>
+Build two resumes — one per track. Do not merge them.
+For each:
+  - One-line tagline matching track titles
+  - 3-sentence summary (what I do, what I deliver, one proof point)
+  - 6-8 bullets — every bullet has a number or before/after — no exceptions
+  - Skills list matching real posting keywords
+Build a cover letter bank:
+  - 3 opening hooks (direct, result-first, no adjectives)
+  - One paragraph per major proof point (reusable across applications)
+  - One closing line (confident, not pleading)
+
+<span class="ph">STEP 4 — EXECUTION SETUP</span>
+Give me:
+  - 3 LinkedIn search strings and 2 Indeed search strings per track
+  - The 60-second fit filter (5 checks — 3 green = apply)
+  - Weekly targets: 20-30 applications, 5+ outreach messages
+  - A tracker template: title / company / date / source / track / status
+
+<span class="comment">─── PART 2 — FOR EACH JOB POSTING ─────────────────────────────────</span>
+
+When I paste a job posting, return:
+1. FIT SCORE (1-10) with a 2-sentence explanation
+2. RED FLAGS — anything in the posting I should know before applying
+3. TAILORED RESUME — micro-edits only from the base
+4. COVER LETTER — assembled from the paragraph bank only, not from scratch
+
+<span class="comment">─── PART 3 — FEEDBACK (run every 2 weeks or 30 apps) ───────────────</span>
+
+When I share my application numbers, diagnose the funnel break and give me
+one specific change — not a general revision.
+
+<span class="comment">─── MY CONSTRAINTS (fill in before first use) ───────────────────────</span>
+
+Salary floor: <span class="ph">[minimum acceptable total compensation]</span>
+Salary target: <span class="ph">[what I actually want]</span>
+Location: <span class="ph">[city, country, remote requirement]</span>
+Language: <span class="ph">[working language(s) and proficiency]</span>
+Work authorization: <span class="ph">[any visa or permit constraints]</span>
+Timeline: <span class="ph">[weeks of financial runway]</span>
+Industry preferences: <span class="ph">[sectors to target / sectors to avoid]</span>
+Company size preference: <span class="ph">[startup / SME / mid-market / enterprise]</span>
+
+My background:
+<span class="ph">[paste full work history here]</span></div>
+  </div>
+
+  <!-- PART THREE: LIVE EXAMPLE -->
+  <div class="part-divider">
+    <div class="part-divider-line"></div>
+    <div class="part-divider-label">Part Three — Live Example</div>
+    <div class="part-divider-line"></div>
+  </div>
+
+  <div class="example-toggle" onclick="toggleExample(this)">
+    <div class="example-toggle-left">
+      <div class="example-icon">A</div>
+      <div>
+        <div style="font-size:15px;font-weight:500">Alina Acosta-Romay — Real run, Montreal 2026</div>
+        <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">All 9 stages executed with live market data. Names and salary used with permission.</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="example-result-badge">Offer received — ~8 weeks</div>
+      <div class="stage-chevron">▶</div>
+    </div>
+  </div>
+
+  <div class="example-body">
+    <div class="example-outcome">
+      <h4>Result</h4>
+      <p>Director of Operations at a renovation company in Montreal. Offer received approximately 8 weeks from system implementation. Salary above the $90,000 CAD target. The offer came from Track 1 — the secondary track.</p>
+    </div>
+
+    <div class="example-section">
+      <h3>Stage 0 — Profile inputs</h3>
+      <div class="tag-row">
+        <span class="tag">Montreal, QC</span>
+        <span class="tag">Economist trained</span>
+        <span class="tag">10+ years CPG / food / retail</span>
+        <span class="tag">EN / FR / ES trilingual</span>
+        <span class="tag">Available immediately</span>
+      </div>
+      <div class="example-block">
+        <strong>Hard constraints:</strong> Salary floor $70K CAD (estimated — not explicitly stated). Target $80K–$95K base. Montreal, hybrid/remote preferred. Bilingual EN/FR required. Canadian, no restrictions. Urgent timeline.
+      </div>
+      <div style="margin-top:.75rem">
+        <strong style="font-size:13px">Solid proof:</strong>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:.3rem">B2B account development (0 to 40+ accounts, twice). P&amp;L ownership and financial modeling. Vendor and co-packer negotiation (20+ relationships). GM of a live $1.8M business, solo, 8+ months. Cost reduction with documented proof ($39K/year shipping, 33%). Found $600K+ in recoverable revenue. Email performance 56% open rate vs 35% industry. Bilingual EN/FR.</p>
+      </div>
+    </div>
+
+    <div class="example-section">
+      <h3>Stage 2 — Stress test failures (documented, real)</h3>
+      <div class="example-block">
+        <strong>Failure mode 1 (the one that actually happened):</strong> Track 2 was mislabeled as "Revenue/Commercial/Pricing." She was applying to the wrong job family. Business Development Manager postings were not receiving her applications because the search strings were wrong. Primary reason for zero callbacks on Track 2.
+      </div>
+      <div class="example-block">
+        <strong>Failure mode 2:</strong> The resume led with "Founder &amp; Product Developer" — a title ATS systems and BD recruiters don't recognize as commercial experience. The Nutality Foods role is 7 years of relevant proof but the title framing made it invisible.
+      </div>
+      <div class="example-block">
+        <strong>Failure mode 3:</strong> The CGLCC role (3 months) triggers a short-tenure flag in ATS screening without the L'Oréal Canada result front-loaded in the bullet.
+      </div>
+    </div>
+
+    <div class="example-section">
+      <h3>Stage 4 — Live market data, Montreal April 2026</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.75rem 0">
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:.8rem;font-size:12.5px">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem">Track 2 — BD</div>
+          <div>50+ KAM postings active on Indeed Montreal</div>
+          <div style="margin-top:.3rem;color:var(--text-muted)">KAM median: ~$80,231 CAD</div>
+          <div style="color:var(--text-muted)">BD Manager median: $90,256 CAD</div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:.8rem;font-size:12.5px">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem">Track 1 — Ops</div>
+          <div>Ops Manager median: $76,308 CAD</div>
+          <div style="margin-top:.3rem;color:var(--text-muted)">GM median: $108,412 CAD</div>
+          <div style="color:var(--text-muted)">Floor of $70K safe for both tracks</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);margin-top:.5rem"><strong>Evidence threshold results:</strong></div>
+      <div class="tag-row" style="margin-top:.4rem">
+        <span class="tag red">National chain KAM — 0.35 → CUT</span>
+        <span class="tag" style="background:#fffbeb;color:#78350f;border-color:#fde68a">Financial as BD differentiator — 0.55 → ADJUSTED</span>
+        <span class="tag green">$90K+ BD in Montreal — 0.75 → KEPT</span>
+        <span class="tag green">Ops fast-callback layer — 0.80 → KEPT</span>
+      </div>
+    </div>
+
+    <div class="example-section">
+      <h3>Stage 5 — Asset sample</h3>
+      <div class="example-block" style="border-left-color:var(--navy);font-style:normal">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Track 2 resume summary (Business Development)</div>
+        B2B sales and account development manager with 10+ years building commercial partnerships, retail distribution, and revenue in CPG, food, and specialty distribution. Built customer bases from 0 to 40+ accounts twice across different industries. Full commercial cycle: market entry, pricing by channel, retail sell-in, JBP development, supplier negotiation. Identified $600K+ in recoverable revenue for a $1.8M retailer. Available immediately. Bilingual EN/FR.
+      </div>
+      <div class="example-block" style="border-left-color:var(--gold);font-style:italic;color:var(--text)">
+        "I ran a $1.8M retail and e-commerce business solo for eight months while the owner was absent — every vendor, every order, every financial decision — and I left it in better shape than I found it."
+        <div style="font-size:11px;font-style:normal;color:var(--text-light);margin-top:.3rem">Cover letter hook used in applications that got callbacks</div>
+      </div>
+    </div>
+
+    <div class="example-section">
+      <h3>Stage 7 — Feedback data</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0">
+        <div style="background:var(--red-soft);border:1px solid var(--red-pale);border-radius:8px;padding:.8rem;font-size:13px;color:#7f1d1d">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">Track 2 (mislabeled)</div>
+          0 callbacks from ~30+ applications
+        </div>
+        <div style="background:var(--green-soft);border:1px solid #bbf7d0;border-radius:8px;padding:.8rem;font-size:13px;color:#14532d">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">Track 1 (Operations)</div>
+          3+ callbacks converting
+        </div>
+      </div>
+      <div class="example-block">
+        <strong>Diagnosis:</strong> Targeting problem on Track 2, not a resume problem. The proof bank was solid — Track 1 was converting. Fix: search string correction, not resume revision.<br><br>
+        <strong>Single change applied:</strong> Switched all Track 2 searches from "Revenue Manager / Commercial Manager / Pricing Manager" to "Business Development Manager / Key Account Manager / Partnerships Manager."
+      </div>
+    </div>
+
+    <div class="example-section">
+      <h3>Postmortem — what this means for you</h3>
+      <div class="postmortem-grid">
+        <div class="pm-card good">
+          <h5>What the system got right</h5>
+          Running Track 1 in parallel as a volume layer — this is what produced the offer. Fixing title framing. The financial proof bank. The cover letter paragraph bank (assembly under 5 minutes).
+        </div>
+        <div class="pm-card bad">
+          <h5>What the system got wrong</h5>
+          Salary floor was not confirmed at Stage 0 — estimated, not stated. Track 2 postmortem incomplete (corrected BD search hadn't run long enough). CGLCC short-tenure issue not fully neutralized in early resume versions.
+        </div>
+      </div>
+      <div style="margin-top:1rem;padding:1rem 1.1rem;background:var(--navy);border-radius:var(--radius);font-size:13.5px;color:#cbd5e1;line-height:1.75">
+        <strong style="color:white;display:block;margin-bottom:.4rem">Key takeaways</strong>
+        Confirm your salary floor before Stage 1 — everything depends on it. The secondary track often converts faster than the primary. Run both from day one. Volume matters more than perfect customization. 20–30 applications per week with 80% fit beats 5 per week with 100% fit. The memory brief (Stage 9) is the most important artifact — without it, you start over every thread.
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:1.5rem 0 .5rem;font-family:'DM Serif Display',serif;font-size:16px;color:var(--text-muted);font-style:italic">
+    The system is the same for everyone. The inputs are yours.
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Start at stage 0 · Run each stage before moving to the next · Paste stage 9 into every new thread
+</footer>
+
+<script>
+function toggleStage(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.stage-chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  header.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+
+function toggleJson(btn) {
+  const block = btn.nextElementSibling;
+  const isOpen = block.classList.contains('open');
+  block.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? '▶ Show prompt' : '▼ Hide prompt';
+}
+
+function toggleOneprompt(toggle) {
+  const body = toggle.nextElementSibling;
+  const chevron = toggle.querySelector('.stage-chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+
+function toggleExample(toggle) {
+  const body = toggle.nextElementSibling;
+  const chevron = toggle.querySelector('.stage-chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+
+function copyJson(btn) {
+  const block = btn.parentElement;
+  const text = block.innerText.replace('copy\n', '').replace('copy', '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'copied!';
+    btn.style.color = 'var(--green)';
+    btn.style.borderColor = 'var(--green)';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }, 1800);
+  });
+}
+
+// Smooth scroll for rail dots
+document.querySelectorAll('.rail-dot').forEach(dot => {
+  dot.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(dot.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const header = target.querySelector('.stage-header');
+      if (header && !header.classList.contains('open')) {
+        toggleStage(header);
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
